@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ka">
+<head>
+  <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>SmartBudget</title>
+      </head>
+      <body>
+        <h1>SmartBudget</h1>
+          <p>ყოველდღიური ბიუჯეტისა და ხარჯების დამგეგმავი</p>
+
+            <label>ბიუჯეტი (₾): <input id="b" type="number" value="600"></label><br><br>
+              <label>დღეები: <input id="d" type="number" value="30"></label><br><br>
+                <button onclick="calcLimit()">დღიური ლიმიტი</button>
+                  <p id="limitOut"></p>
+
+                    <hr>
+
+                      <h3>ხარჯის დამატება</h3>
+                        <input id="expName" type="text" placeholder="რისთვის დახარჯე?">
+                          <input id="expSum" type="number" step="0.01" placeholder="თანხა (₾)">
+                            <button onclick="addExp()">დამატება</button>
+
+                              <p id="leftOut">დარჩენილია: 600.00 ₾</p>
+                                <ul id="list"></ul>
+
+                                  <script>
+                                      let spent = 0;
+
+                                          function getBudget() {
+                                                return Number(document.getElementById("b").value) || 0;
+                                                    }
+
+                                                        function getDays() {
+                                                              return Math.max(1, Number(document.getElementById("d").value) || 1);
+                                                                  }
+
+                                                                      function calcLimit() {
+                                                                            const daily = getBudget() / getDays();
+                                                                                  document.getElementById("limitOut").innerText = "დღიური ლიმიტი: " + daily.toFixed(2) + " ₾";
+                                                                                        updateLeft();
+                                                                                            }
+
+                                                                                                function addExp() {
+                                                                                                      const name = document.getElementById("expName").value.trim() || "ხარჯი";
+                                                                                                            const sum = Number(document.getElementById("expSum").value) || 0;
+                                                                                                                  if (sum <= 0) return;
+
+                                                                                                                        spent += sum;
+                                                                                                                              const li = document.createElement("li");
+                                                                                                                                    li.innerText = name + " — " + sum.toFixed(2) + " ₾";
+                                                                                                                                          document.getElementById("list").appendChild(li);
+
+                                                                                                                                                document.getElementById("expName").value = "";
+                                                                                                                                                      document.getElementById("expSum").value = "";
+                                                                                                                                                            updateLeft();
+                                                                                                                                                                }
+
+                                                                                                                                                                    function updateLeft() {
+                                                                                                                                                                          const left = getBudget() - spent;
+                                                                                                                                                                                document.getElementById("leftOut").innerText = "დარჩენილია: " + left.toFixed(2) + " ₾";
+                                                                                                                                                                                    }
+                                                                                                                                                                                      </script>
+                                                                                                                                                                                      </body>
+                                                                                                                                                                                      </html>
